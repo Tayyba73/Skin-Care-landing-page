@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dewy Club makes fresh, gentle skincare for a glowing everyday routine.">
+  <title>Dewy Club | Fresh, gentle skincare</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+/* ---------- Variables ---------- */
+:root {
+  --ink: #2b2a33;
+  --muted: #6b6a75;
+  --coral: #f2766b;
+  --coral-dark: #de5d52;
+  --pink: #ffd9d2;
+  --mint: #cdeee0;
+  --lilac: #e0d6fb;
+  --cream: #fff8f5;
+  --white: #ffffff;
+  --line: #f0e4df;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Nunito", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section { padding: 90px 0; }
+
+section h2 {
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--coral);
+  color: var(--white);
+  padding: 13px 30px;
+  border: none;
+  border-radius: 40px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover { background: var(--coral-dark); transform: translateY(-2px); }
+.btn-light { background: var(--white); color: var(--ink); }
+.btn-light:hover { background: var(--pink); }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--lilac);
+  outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+.logo span { color: var(--coral); margin-left: 4px; }
+
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { font-weight: 600; color: var(--muted); }
+.nav-links a:hover { color: var(--ink); }
+.nav-links .nav-cta {
+  background: var(--ink);
+  color: var(--white);
+  padding: 8px 20px;
+  border-radius: 30px;
+}
+.nav-links .nav-cta:hover { background: var(--coral); color: var(--white); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  margin: 5px 0;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 0 100px;
+  background: linear-gradient(135deg, #ffe3da 0%, #fff4ef 45%, #d9f2e6 100%);
+}
+.hero-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+.hero-text { flex: 1; }
+.hero-text h1 { font-size: 3.7rem; margin-bottom: 20px; }
+.hero-text p { color: var(--muted); font-size: 1.15rem; max-width: 460px; margin-bottom: 30px; }
+.hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* three bottles made with CSS */
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+}
+.bottle {
+  position: relative;
+  width: 90px;
+  border-radius: 22px 22px 28px 28px;
+  box-shadow: 0 20px 30px rgba(43, 42, 51, 0.12);
+  animation: bob 5s ease-in-out infinite;
+}
+.bottle::before {            /* cap */
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 28px;
+  width: 34px;
+  height: 26px;
+  border-radius: 8px 8px 0 0;
+  background: var(--ink);
+}
+.bottle::after {             /* label */
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 40%;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.75);
+}
+.b-pink  { height: 200px; background: #ffb9ad; }
+.b-mint  { height: 250px; background: #9edcc2; animation-delay: 0.8s; }
+.b-lilac { height: 180px; background: #c5b3f5; animation-delay: 1.6s; }
+
+/* soft floating drops in the background */
+.float {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  animation: bob 7s ease-in-out infinite;
+}
+.f1 { width: 90px;  height: 90px;  top: 12%; left: 6%; }
+.f2 { width: 50px;  height: 50px;  top: 70%; left: 42%; animation-delay: 1.5s; }
+.f3 { width: 130px; height: 130px; top: 8%;  right: 4%; animation-delay: 3s; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+/* ---------- Layout grids ---------- */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* ---------- Products ---------- */
+.product {
+  text-align: center;
+  padding: 36px 26px;
+  border-radius: 24px;
+  background: var(--cream);
+  transition: transform 0.25s;
+}
+.product:hover { transform: translateY(-6px); }
+.product-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50% 50% 50% 8px;
+}
+.product-icon.pink  { background: var(--pink); }
+.product-icon.mint  { background: var(--mint); }
+.product-icon.lilac { background: var(--lilac); }
+.product h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.product p { color: var(--muted); }
+
+/* ---------- Promise strip ---------- */
+.promise { background: var(--ink); color: var(--white); padding: 34px 0; }
+.promise-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px 30px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.promise-inner p { font-weight: 600; flex: 1; min-width: 150px; }
+
+/* ---------- Kits ---------- */
+.kits { background: var(--cream); }
+.kit {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 38px 30px;
+  text-align: center;
+}
+.kit-featured { border: 2px solid var(--coral); }
+.badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--coral);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 2px 16px;
+  border-radius: 20px;
+}
+.kit h3 { font-size: 1.7rem; }
+.kit-note { color: var(--muted); margin-bottom: 16px; }
+.kit ul { margin-bottom: 18px; }
+.kit li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.price {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* ---------- Reviews ---------- */
+.review {
+  background: var(--mint);
+  border-radius: 24px;
+  padding: 30px 26px;
+}
+.review:nth-child(2) { background: var(--pink); }
+.review:nth-child(3) { background: var(--lilac); }
+.review p { font-size: 1.05rem; margin-bottom: 14px; }
+.review footer { font-weight: 700; font-size: 0.9rem; }
+
+/* ---------- Contact ---------- */
+.contact { background: var(--cream); }
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 460px;
+  margin: 0 auto;
+}
+#contact-form label { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+#contact-form input,
+#contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--white);
+}
+#contact-form .btn { align-self: flex-start; }
+#form-status { margin-top: 14px; color: #2f8f6b; font-weight: 600; min-height: 1.5em; }
+#form-status.error { color: #c0392b; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 26px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Scroll reveal (only when JS is on) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js .reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle, .float { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  section { padding: 70px 0; }
+  .hero { padding: 60px 0 70px; }
+  .hero-text h1 { font-size: 2.9rem; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .bottle { width: 76px; }
+  .b-pink  { height: 160px; }
+  .b-mint  { height: 200px; }
+  .b-lilac { height: 140px; }
+}
+
+/* ---------- Tablet portrait ---------- */
+@media (max-width: 768px) {
+  section h2 { font-size: 2.1rem; }
+  .hero-inner { gap: 30px; }
+  .hero-text h1 { font-size: 2.6rem; }
+  .nav-links { gap: 18px; }
+  .kit { padding: 32px 24px; }
+  .promise-inner p { min-width: 140px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  section { padding: 56px 0; }
+  section h2 { font-size: 1.9rem; margin-bottom: 32px; }
+
+  /* hamburger menu */
+  .menu-btn { display: block; }
+  #main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 24px 20px;
+  }
+  #main-nav.open { display: block; }
+  .nav-links { flex-direction: column; align-items: flex-start; gap: 14px; }
+
+  .hero { padding: 44px 0 56px; }
+  .hero-inner { flex-direction: column; text-align: center; gap: 56px; }
+  .hero-text h1 { font-size: 2.4rem; }
+  .hero-text p { margin-left: auto; margin-right: auto; }
+  .hero-buttons { justify-content: center; }
+  .hero-visual { gap: 12px; }
+  .bottle { width: 62px; }
+  .b-pink  { height: 130px; }
+  .b-mint  { height: 165px; }
+  .b-lilac { height: 115px; }
+
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .promise-inner { flex-direction: column; }
+}
+
+/* ---------- Large phones ---------- */
+@media (max-width: 480px) {
+  .container { padding: 0 20px; }
+  .hero-text h1 { font-size: 2.2rem; }
+  .hero-text p { font-size: 1.05rem; }
+  .hero-buttons { flex-direction: column; align-items: stretch; }
+  .hero-buttons .btn { text-align: center; }
+  .price { font-size: 1.9rem; }
+  .review { padding: 24px 20px; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 360px) {
+  .container { padding: 0 16px; }
+  .hero-text h1 { font-size: 2.05rem; }
+  .btn { padding: 12px 22px; }
+  .bottle { width: 54px; }
+}
+</style>
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="logo">Dewy<span>Club</span></a>
+
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#products">Products</a></li>
+          <li><a href="#kits">Kits</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <span class="float f1" aria-hidden="true"></span>
+      <span class="float f2" aria-hidden="true"></span>
+      <span class="float f3" aria-hidden="true"></span>
+
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Fresh skin, every single morning</h1>
+          <p>Gentle, fragrance free skincare in three easy steps. Cleanse, hydrate and protect, then get on with your day.</p>
+          <div class="hero-buttons">
+            <a href="#kits" class="btn">Shop the kits</a>
+            <a href="#products" class="btn btn-light">Meet the products</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="bottle b-pink"></div>
+          <div class="bottle b-mint"></div>
+          <div class="bottle b-lilac"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <h2 class="reveal">Three steps. That is it.</h2>
+        <div class="grid-3">
+          <article class="product reveal">
+            <div class="product-icon pink" aria-hidden="true"></div>
+            <h3>Dew Cleanser</h3>
+            <p>A soft gel wash with aloe that removes the day without leaving skin tight.</p>
+          </article>
+          <article class="product reveal">
+            <div class="product-icon mint" aria-hidden="true"></div>
+            <h3>Dew Moisturizer</h3>
+            <p>Light and bouncy with rose water and vitamin E for all day hydration.</p>
+          </article>
+          <article class="product reveal">
+            <div class="product-icon lilac" aria-hidden="true"></div>
+            <h3>Dew Sunscreen</h3>
+            <p>SPF 50 with no white cast. It feels like a moisturizer and works like a shield.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div class="container promise-inner">
+        <p class="reveal">Fragrance free</p>
+        <p class="reveal">Cruelty free</p>
+        <p class="reveal">Recyclable packaging</p>
+        <p class="reveal">Fewer than 10 ingredients</p>
+      </div>
+    </section>
+
+    <section class="kits" id="kits">
+      <div class="container">
+        <h2 class="reveal">Choose your kit</h2>
+        <div class="grid-2">
+          <article class="kit reveal">
+            <h3>Starter Kit</h3>
+            <p class="kit-note">A quick morning routine</p>
+            <ul>
+              <li>Dew Cleanser</li>
+              <li>Dew Moisturizer</li>
+            </ul>
+            <p class="price">Rs. 2,499</p>
+            <a href="#contact" class="btn">Order now</a>
+          </article>
+
+          <article class="kit kit-featured reveal">
+            <p class="badge">Most loved</p>
+            <h3>Full Routine Kit</h3>
+            <p class="kit-note">Everything your skin needs</p>
+            <ul>
+              <li>Dew Cleanser</li>
+              <li>Dew Moisturizer</li>
+              <li>Dew Sunscreen SPF 50</li>
+            </ul>
+            <p class="price">Rs. 3,999</p>
+            <a href="#contact" class="btn">Order now</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <h2 class="reveal">Happy skin stories</h2>
+        <div class="grid-3">
+          <blockquote class="review reveal">
+            <p>"My skin feels calm and soft. The moisturizer is my favorite."</p>
+            <footer>Ayesha, Lahore</footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <p>"Finally a sunscreen that does not leave a white layer on my face."</p>
+            <footer>Sara, Karachi</footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <p>"Simple routine, quick to do, and no breakouts. Love it."</p>
+            <footer>Hina, Islamabad</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="reveal">Order or ask us anything</h2>
+        <form id="contact-form" class="reveal" novalidate>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+
+          <button type="submit" class="btn">Send message</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Dewy Club. Demo project for the Progree internship.</p>
+    </div>
+  </footer>
+
+  <script>
+// 1. Mobile menu toggle
+const menuBtn = document.getElementById("menu-btn");
+const mainNav = document.getElementById("main-nav");
+
+menuBtn.addEventListener("click", function () {
+  const isOpen = mainNav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+});
+
+// close the menu after clicking a link
+mainNav.querySelectorAll("a").forEach(function (link) {
+  link.addEventListener("click", function () {
+    mainNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+// 2. Show elements softly when they scroll into view
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealItems.forEach(function (item) { observer.observe(item); });
+} else {
+  // old browsers: just show everything
+  revealItems.forEach(function (item) { item.classList.add("visible"); });
+}
+
+// 3. Simple contact form check (no backend, so we only show a message)
+const form = document.getElementById("contact-form");
+const status = document.getElementById("form-status");
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+
+  if (name === "" || email === "") {
+    status.textContent = "Please fill in your name and email.";
+    status.className = "error";
+    return;
+  }
+  if (!email.includes("@")) {
+    status.textContent = "Please enter a valid email address.";
+    status.className = "error";
+    return;
+  }
+
+  status.textContent = "Thank you, " + name + "! We will reply soon.";
+  status.className = "";
+  form.reset();
+});
+</script>
+</body>
+</html>
